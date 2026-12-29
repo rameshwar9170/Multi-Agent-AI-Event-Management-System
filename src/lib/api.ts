@@ -1,13 +1,27 @@
+import { handleLocalFallback } from './localSim';
+
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  });
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.error || `Request failed with status ${res.status}`);
+  try {
+    const res = await fetch(`/api${path}`, {
+      headers: { 'Content-Type': 'application/json' },
+      ...options,
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return await handleLocalFallback(path, options);
+    }
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || `Request failed with status ${res.status}`);
+    }
+    return data;
+  } catch (err: any) {
+    // Fallback to in-browser simulation when static host (e.g. Vercel without backend) is unreachable
+    if (err instanceof SyntaxError || err?.message?.includes('Failed to fetch')) {
+      return await handleLocalFallback(path, options);
+    }
+    throw err;
   }
-  return data;
 }
 
 export const api = {
@@ -54,7 +68,7 @@ export const api = {
 
   getEventNight: () => request<any>('/event-night'),
   createIssue: (payload: { title: string; severity: string; assigned_agent: string }) =>
-    request<any>('/event-night/issues', { method: 'POST', body: JSON.stringify(payload) }),
+    request<any>('/event-night/issues', { method: 'POST', body: JSON.stringify({ ...payload }) }),
   updateIssue: (id: string, payload: { status: string; resolution?: string }) =>
     request<any>(`/event-night/issues/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
   updateScheduleItem: (id: string, status: string) =>
