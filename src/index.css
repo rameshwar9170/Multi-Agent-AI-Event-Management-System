@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --nexus-glow: rgba(139, 92, 246, 0.12);
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .dark {
+    --nexus-glow: rgba(139, 92, 246, 0.18);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.011em;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.55);
+}
+
+/* Premium Glassmorphism & Surface Elevation */
+.glass-card {
+  @apply bg-white/85 dark:bg-[#111115]/85 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800/80 shadow-[0_1px_2px_rgba(0,0,0,0.04)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset,0_8px_24px_-12px_rgba(0,0,0,0.6)];
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.glass-card-interactive:hover {
+  @apply border-violet-500/40 dark:border-violet-500/40 shadow-[0_8px_30px_-10px_rgba(139,92,246,0.18)];
+  transform: translateY(-1px);
+}
+
+.glass-panel {
+  @apply bg-white/95 dark:bg-[#141418]/95 backdrop-blur-2xl border border-zinc-200 dark:border-zinc-800;
+}
+
+/* Subtle dot grid background */
+.bg-grid-subtle {
+  background-image: radial-gradient(rgba(161, 161, 170, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-grid-subtle {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* React Flow dark mode overrides */
+.dark .react-flow__controls-button {
+  background: #18181b !important;
+  border-bottom: 1px solid #27272a !important;
+  color: #e4e4e7 !important;
+}
+
+.dark .react-flow__controls-button:hover {
+  background: #27272a !important;
+}
+
+.dark .react-flow__minimap {
+  background-color: #111114 !important;
+  border: 1px solid #27272a !important;
+}

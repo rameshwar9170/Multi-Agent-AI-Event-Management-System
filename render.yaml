@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: nexus-summit-2027
+    env: node
+    plan: starter
+    buildCommand: npm ci && npm run build && npm run build:server
+    startCommand: npm start
+    disk:
+      name: nexus-sqlite-data
+      mountPath: /app/server/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3001"
+      - key: DATABASE_PATH
+        value: /app/server/data/nexus.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
