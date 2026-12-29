@@ -7,8 +7,8 @@
     "dev": "concurrently -n \"API,WEB\" -c \"cyan,magenta\" \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "tsx watch server/src/index.ts",
     "dev:client": "vite",
-    "build": "tsc -b && vite build",
-    "build:server": "tsc -p server/tsconfig.json",
+    "build": "node ./node_modules/typescript/bin/tsc -b && node ./node_modules/vite/bin/vite.js build",
+    "build:server": "node ./node_modules/typescript/bin/tsc -p server/tsconfig.json",
     "start": "node server/dist/index.js",
     "preview": "vite preview"
   },
